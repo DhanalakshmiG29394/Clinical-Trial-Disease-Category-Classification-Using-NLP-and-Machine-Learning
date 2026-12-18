@@ -75,6 +75,68 @@ with tab1:
     
 with tab2:
 
+    st.subheader("Top ten Interventions Visualisation")
+
+    top_interventions = df['interventions'].value_counts().head(10)
+
+    fig, ax=plt.subplots(figsize = (10, 8))
+    sns.barplot(x =top_interventions.values, y = top_interventions.index, ax=ax)
+    ax.set_title("Top 10 clinical Interventions")
+    ax.set_xlabel("Number of Interventions")
+    ax.set_ylabel("Interventions")
+    ax.tick_params(axis='x', rotation = 90)
+    st.pyplot(fig)
+    plt.close(fig)
+
+
+    st.subheader("Top Ten Clinical Conditions")
+
+
+    top_conditions = df['conditions'].value_counts().head(10)
+    fig, ax=plt.subplots(figsize=(10, 8))
+    sns.barplot(x = top_conditions.values, y= top_conditions.index, ax=ax)
+    ax.set_title("Top 10 Clinical conditions")
+    ax.set_xlabel("Number of Trials")
+    ax.set_ylabel("Conditions")
+    st.pyplot(fig)
+    plt.close(fig)
+
+
+    st.subheader("Study Type vs. Overall Status Visualisation")
+
+    fig, ax=plt.subplots(figsize=(8, 6))
+    sns.countplot(data = df, x= 'study_type', hue = 'overall_status', ax=ax)
+    ax.set_title("Study Type Vs Overall Status")
+    ax.tick_params(axis= "x",rotation = 90)
+    ax.set_xlabel('Study Type')
+    ax.set_ylabel('Number of Studies')
+    ax.legend(title='Overall Status', bbox_to_anchor=(1.05, 1), loc="upper left")
+    plt.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+
+    st.subheader("Study Type Distribution Visualization")
+
+    fig, ax=plt.subplots(figsize=(5,8))
+    sns.countplot(data= df, x = 'study_type', ax=ax)
+    ax.set_title("Distribution of study type")
+    ax.set_xlabel("Study Type")
+    ax.set_ylabel("Count")
+    ax.tick_params(axis ="x", rotation=90)
+    st.pyplot(fig)
+    plt.close(fig)
+
+    st.subheader("Phase vs. Overall Status visualisation")
+
+    fig, ax=plt.subplots(figsize=(15, 8))
+    sns.countplot(data =df, x = 'phase', hue = 'overall_status', ax=ax)
+    ax.set_title('Clinical trial phase vs Overall status')
+    ax.tick_params(axis='x', rotation =45)
+    ax.set_xlabel('phase')
+    ax.set_ylabel('Number of Studies')
+    st.pyplot(fig)
+    plt.close(fig)
+
     st.subheader("Healthy Table Visualization")
 
     healthy_table = pd.crosstab([df['phase'], df['healthy_volunteers']], df['overall_status'])
